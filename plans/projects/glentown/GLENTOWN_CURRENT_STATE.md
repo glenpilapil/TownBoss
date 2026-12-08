@@ -149,7 +149,7 @@ These approvals are **design/product authority only**. They do not constitute im
 ## 2026-12-07 ? Canonical infrastructure checkpoint
 
 - App canonical: `main` `d81981c27273a1071bf1b972f20c8df5100bd314`; API canonical: `master` `17648769a5a065a89558711116ad2d2cead3ce72`; hosted CI passed.
-- Local Docker topology: canonical API on host loopback :8000; Dev PostgreSQL `glentown` on `127.0.0.1:5433`, external volume `glentown-api_pgsql_data`; isolated QA `glentown_fixture_test` on `127.0.0.1:55432`; TownRealty PostgreSQL/Redis retained separately. Dev and QA both show 172 migrations. Dev fresh backup SHA-256 `2009210AFAAF4ADBF590BA09F338F46193137CC3BEBD1DBA6F1F8CED60D576`; API health and DB-backed service categories returned HTTP 200.
+- Local Docker topology: canonical API on host loopback :8000; Dev PostgreSQL `glentown` on `127.0.0.1:5433`, external volume `glentown-api_pgsql_data`; isolated QA `glentown_fixture_test` on `127.0.0.1:55432`; TownRealty PostgreSQL/Redis retained separately. Dev and QA both show 172 migrations. Dev fresh backup SHA-256 `2009210AFAAF4ADBF590BA09F338F46193137CC3BEBD1DBA6F1F1F8CED60D576`; API health and DB-backed service categories returned HTTP 200.
 - Docker inventory after approved cleanup: 4 containers, 9 volumes, 16 images, 5 networks. Historical archives are checksum-valid and isolated restores passed. Windows host free-space did not measurably increase; VHDX compaction was not performed.
 - No production deployment, Android installation/removal, Live Direct QA, or UI acceptance. ADB device unavailable. Next bounded action: reconcile and review the non-destructive Git retirement manifest, then later resume physical acceptance after canonical QA environment is approved.
 
@@ -161,4 +161,11 @@ These approvals are **design/product authority only**. They do not constitute im
 - The App canonical source passed analysis, 25 targeted tests and QA APK compilation at the recorded revision. API targeted tests passed (134 tests / 387 assertions); health and a database-backed category endpoint returned HTTP 200. These are automated/runtime results, not Samsung acceptance.
 - Development database `glentown` and isolated QA database `glentown_fixture_test` remain at 172 migrations. No database records or Docker resources changed in this repository transition.
 - Authorized host `composer audit --locked` reported no security advisories using PHP 8.3.30 and Composer 2.10.2. ADB reported no attached or discovered device; Owner 0/profile 95 inventory and Live Direct QA remain pending.
-- App/API agent paths and API operations instructions are being updated locally for review. No documentation was published. API runbook patch and TownBoss documentation publication require focused owner review.
+- At the time of this 2026-12-08 checkpoint, App/API path and operations-document changes were local drafts and no documentation had been published. The later focused documentation PRs are #42 (App), #66 (API), and #40 (TownBoss); they remain unmerged pending review.
+
+
+## 2026-12-08 — Documentation correction and Samsung inventory update
+
+- The preserved development backup `glentown-api-pgsql-1-glentown-pre-compose-20261207.dump` was verified at SHA-256 `2009210AFAAF4ADBF590BA09F338F46193137CC3BEBD1DBA6F1F1F8CED60D576` (1,222,946 bytes). This corrects the malformed fingerprint in the historical checkpoint above.
+- The API runbook correction is submitted through PR #66. PR #42 (App paths) and PR #40 (TownBoss docs) remain the focused review paths; this entry does not claim any PR has merged.
+- A read-only Samsung Galaxy A55 package inventory found production and standard QA packages in Owner 0 and profile 95, plus four diagnostic GlenTown packages in Owner 0. No package or application data changed. Secure Folder was excluded. Physical Live Direct QA remains suspended.
