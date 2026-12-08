@@ -221,3 +221,16 @@
 ## Closeout discipline
 
 Each checkpoint updates exact task/evidence, Current State, Capability Matrix, Blocker Register, Risk Register when material, and Memory; completes the Documentation Compliance Receipt; validates diff; commits `[P<phase>][D<deliverable>][T<task>]`; then performs normal non-force remote checkpoint.
+
+
+## 2026-12-07 ? Canonical source and local infrastructure consolidation
+
+**Type:** OPERATIONAL CONSOLIDATION CHECKPOINT
+**Status:** Local canonical source published; local Dev/QA infrastructure validated; physical acceptance remains pending.
+
+Canonical hosted refs: App `main` `d81981c27273a1071bf1b972f20c8df5100bd314`; API `master` `17648769a5a065a89558711116ad2d2cead3ce72`. All hosted canonical CI passed. Both retained GlenTown PostgreSQL databases are at 172 migrations. On 2026-12-07, the approved local Docker retirement removed eight historical containers, seven exact volumes, three exact images, and one empty recovery network. Dev PostgreSQL was recreated alone on its original named volume and is loopback-only; aggregate data checks and API health/read endpoints passed. QA remains isolated. TownRealty remains separate and healthy. Live Direct QA remains suspended; no physical acceptance or product visual acceptance is implied. Detailed operation evidence: GlenTown task artifact `task-execution-state-20261206/historical-container-preservation-20261207/final-docker-retirement-and-canonical-infrastructure-transition.md`. Remaining Git cleanup is manifest-only and awaits an exact cleanup gate; no branches, worktrees or stashes were removed.
+
+
+## 2026-12-08 — Standalone canonical repository checkpoint
+
+This operational checkpoint records source location and environment readiness; it does not change the product phase or imply physical acceptance. Canonical GlenTown App source is `D:\Projects\GlenTown\Worktrees\GlenTown-App\unified-source-20261206` (`main`, `d81981c27273a1071bf1b972f20c8df5100bd314`). Canonical API source is `D:\Projects\GlenTown\Worktrees\GlenTown-API\unified-source-20261206` (`master`, `17648769a5a065a89558711116ad2d2cead3ce72`). Both are standalone repositories with independent object stores. Original dirty roots, relocated rollback worktrees and PR #39 QA source have since been retired after recovery verification; checksum-verified bundles and overlays remain outside those paths. Live Direct QA remains suspended because no Samsung ADB transport was available.
