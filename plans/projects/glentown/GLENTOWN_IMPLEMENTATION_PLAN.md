@@ -223,7 +223,7 @@
 Each checkpoint updates exact task/evidence, Current State, Capability Matrix, Blocker Register, Risk Register when material, and Memory; completes the Documentation Compliance Receipt; validates diff; commits `[P<phase>][D<deliverable>][T<task>]`; then performs normal non-force remote checkpoint.
 
 
-## 2026-12-07 ? Canonical source and local infrastructure consolidation
+## 2026-12-07 — Canonical source and local infrastructure consolidation
 
 **Type:** OPERATIONAL CONSOLIDATION CHECKPOINT
 **Status:** Local canonical source published; local Dev/QA infrastructure validated; physical acceptance remains pending.
