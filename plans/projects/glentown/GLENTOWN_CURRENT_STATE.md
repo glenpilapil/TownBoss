@@ -144,3 +144,21 @@ The owner You/Profile desktop concept is strongly approved subject to the shared
 Public Profile uses the **same profile architecture and size structure** as owner You/Profile. Its cover/header is bounded to the standard main-column width rather than spanning across the right rail, and the standard contextual rail begins at the top alongside it. Visitor mode substitutes appropriate public actions such as Follow, Message and reporting/overflow actions for owner-management actions, subject to visibility and capability rules. The two modes are one profile architecture with viewer-context differences, not separate visual systems.
 
 These approvals are **design/product authority only**. They do not constitute implementation, automated verification, browser verification, Windows verification or physical PASS evidence. Future implementation must be reviewed against the canonical written authority before operator visual recheck.
+
+
+## 2026-12-07 ? Canonical infrastructure checkpoint
+
+- App canonical: `main` `d81981c27273a1071bf1b972f20c8df5100bd314`; API canonical: `master` `17648769a5a065a89558711116ad2d2cead3ce72`; hosted CI passed.
+- Local Docker topology: canonical API on host loopback :8000; Dev PostgreSQL `glentown` on `127.0.0.1:5433`, external volume `glentown-api_pgsql_data`; isolated QA `glentown_fixture_test` on `127.0.0.1:55432`; TownRealty PostgreSQL/Redis retained separately. Dev and QA both show 172 migrations. Dev fresh backup SHA-256 `2009210AFAAF4ADBF590BA09F338F46193137CC3BEBD1DBA6F1F8CED60D576`; API health and DB-backed service categories returned HTTP 200.
+- Docker inventory after approved cleanup: 4 containers, 9 volumes, 16 images, 5 networks. Historical archives are checksum-valid and isolated restores passed. Windows host free-space did not measurably increase; VHDX compaction was not performed.
+- No production deployment, Android installation/removal, Live Direct QA, or UI acceptance. ADB device unavailable. Next bounded action: reconcile and review the non-destructive Git retirement manifest, then later resume physical acceptance after canonical QA environment is approved.
+
+
+## 2026-12-08 — Canonical source and local environment
+
+- Canonical App checkout: `D:\Projects\GlenTown\Worktrees\GlenTown-App\unified-source-20261206`, `main` at `d81981c27273a1071bf1b972f20c8df5100bd314`. Canonical API checkout: `D:\Projects\GlenTown\Worktrees\GlenTown-API\unified-source-20261206`, `master` at `17648769a5a065a89558711116ad2d2cead3ce72`. Both have independent `.git` directories and pass connectivity checks.
+- Original dirty App/API roots, linked rollback worktrees, and the PR #39 QA source were retired on 2026-12-08 after independent recovery verification. Canonical source remains in standalone App `main` `d81981c27273a1071bf1b972f20c8df5100bd314` and API `master` `17648769a5a065a89558711116ad2d2cead3ce72`. Recovery bundles, overlays, protected configuration package and QA evidence remain outside the retired paths under the GlenTown consolidation task state.
+- The App canonical source passed analysis, 25 targeted tests and QA APK compilation at the recorded revision. API targeted tests passed (134 tests / 387 assertions); health and a database-backed category endpoint returned HTTP 200. These are automated/runtime results, not Samsung acceptance.
+- Development database `glentown` and isolated QA database `glentown_fixture_test` remain at 172 migrations. No database records or Docker resources changed in this repository transition.
+- Authorized host `composer audit --locked` reported no security advisories using PHP 8.3.30 and Composer 2.10.2. ADB reported no attached or discovered device; Owner 0/profile 95 inventory and Live Direct QA remain pending.
+- App/API agent paths and API operations instructions are being updated locally for review. No documentation was published. API runbook patch and TownBoss documentation publication require focused owner review.
